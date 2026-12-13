@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>A Financial Head Start for Your Child — Million Dollar Baby Calculator | The Wealth Shift Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f4f2; --surface:#ffffff; --surface2:#ececea; --ink:#17181c; --muted:#5c6068; --line:#dddcd6;
+    --gold:#9a7410; --gold-strong:#7d5e08; --gold-bright:#c9a227; --gold-bg:#fdf6e0;
+    --band:#101114; --band2:#17181d; --band-ink:#f3efe4; --band-muted:#b9b4a4;
+    --green:#1e7a3c; --radius:18px; --shadow:0 1px 3px rgba(16,17,20,.10), 0 8px 28px rgba(16,17,20,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0e11; --surface:#17181d; --surface2:#1f2026; --ink:#f1efe8; --muted:#a3a099; --line:#2c2d33;
+      --gold:#d9b23c; --gold-strong:#e8c65a; --gold-bright:#c9a227; --gold-bg:#2a2410;
+      --band:#08090b; --band2:#101114; --band-ink:#f3efe4; --band-muted:#a49e8d;
+      --green:#57c47c; --shadow:0 1px 3px rgba(0,0,0,.5), 0 8px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+
+  /* ---------- Hero band (the attention grabber) ---------- */
+  .hero{background:var(--band);color:var(--band-ink);margin:0 -16px;padding:34px 20px 30px;border-bottom:4px solid var(--gold-bright)}
+  @media(min-width:1180px){.hero{border-radius:0 0 22px 22px}}
+  .hero .brandline{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright)}
+  .hero h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(36px,6vw,60px);line-height:1.02;margin:10px 0 0;max-width:820px}
+  .hero h1 em{font-style:normal;color:var(--gold-bright)}
+  .hero .lede{color:var(--band-muted);font-size:clamp(16px,2.4vw,19px);max-width:680px;margin:14px 0 0}
+  .hero .lede strong{color:var(--band-ink)}
+  .wait-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:900px}
+  @media(max-width:640px){.wait-strip{grid-template-columns:1fr}}
+  .wait-cell{border:1px solid #34353c;border-radius:14px;padding:14px 16px;background:var(--band2)}
+  .wait-cell small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--band-muted)}
+  .wait-cell strong{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin-top:3px;color:var(--band-ink)}
+  .wait-cell.hot{border-color:var(--gold-bright);border-width:1.5px}
+  .wait-cell.hot small{color:var(--gold-bright)}
+  .wait-cell.hot strong{color:var(--gold-bright)}
+  .wait-cell span{font-size:13px;color:var(--band-muted)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .hero-note{font-size:12.5px;color:var(--band-muted);margin-top:14px;max-width:680px}
+
+  /* ---------- Buttons ---------- */
+  .btn{border:none;border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;line-height:1.2;text-align:center}
+  .btn-gold{background:var(--gold-bright);color:#171503}
+  .btn-gold:hover{background:var(--gold-strong);color:#fff}
+  .btn-outline{background:transparent;color:var(--band-ink);border:1.5px solid #4a4b52}
+  .btn-dark{background:var(--band);color:var(--band-ink)}
+  .btn-secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+
+  /* ---------- Layout & cards ---------- */
+  .layout{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start;margin-top:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:800}
+  .card h2 span{color:var(--ink);text-transform:none;letter-spacing:0;font-size:18px;display:block;margin-top:2px}
+  label{font-size:13px;font-weight:700;display:block;margin:18px 0 6px}
+  label:first-of-type{margin-top:0}
+  .hint{font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
+  input[type="text"],input[type="number"],input[type="tel"],input[type="email"]{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:17px;font-weight:600}
+  input:focus{outline:3px solid rgba(201,162,39,.4);border-color:var(--gold-bright)}
+  .money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
+  .money input{padding-left:28px}
+  input[type="range"]{width:100%;accent-color:var(--gold);min-height:36px;padding:0}
+  .range-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+  .range-row b{color:var(--ink);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+  .chip.active{background:var(--band);color:var(--band-ink);border-color:var(--band)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .family-box{border:1.5px solid var(--gold-bright);border-radius:14px;padding:16px;margin-bottom:6px;background:var(--gold-bg)}
+  .family-box h3{margin:0 0 4px;font-size:15px;color:var(--gold-strong)}
+  .family-box .hint{margin:0 0 6px}
+  .family-box label:first-of-type{margin-top:10px}
+  .rate-box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
+  .rate-box label{margin-top:0}
+  .assume-row{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px}
+  .assume-row:first-of-type{border-top:none;margin-top:4px;padding-top:4px}
+  .assume-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .assume-head strong{font-size:14px}
+  .assume-head span{font-size:12px;color:var(--muted);font-weight:600}
+  .assume-val{font-size:18px !important;color:var(--ink) !important;font-weight:800 !important;white-space:nowrap}
+
+  /* ---------- Results ---------- */
+  .big-result{background:var(--band);color:var(--band-ink);border-radius:var(--radius);padding:24px;border-bottom:4px solid var(--gold-bright)}
+  .big-result .label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted);font-weight:700}
+  .big-result .amount{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(42px,6vw,64px);line-height:1;margin:6px 0 4px;color:var(--gold-bright)}
+  .big-result .sub{color:var(--band-muted);font-size:15px;max-width:560px}
+  .big-result .sub strong{color:var(--band-ink)}
+  .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  @media(max-width:640px){.scenarios{grid-template-columns:1fr}}
+  .scenario{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;position:relative}
+  .scenario small{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .scenario small em{font-style:normal;background:var(--surface2);border:1px solid var(--line);padding:3px 8px;border-radius:999px;letter-spacing:0;text-transform:none}
+  .scenario strong{display:block;font-size:clamp(24px,3vw,30px);line-height:1.05;margin-top:8px}
+  .scenario p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+  .scenario p b{color:var(--ink)}
+  .scenario.headline{border-color:var(--gold-bright);border-width:2px;box-shadow:var(--shadow)}
+  .scenario.headline small{color:var(--gold-strong)}
+  .scenario-badge{position:absolute;top:-11px;right:14px;background:var(--gold-bright);color:#171503;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .scen-note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+  .scen-note strong{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .stat strong{display:block;font-size:22px;margin-top:4px;line-height:1.1}
+  .stat p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .stat.growth strong{color:var(--green)}
+  .wait-callout{border:1.5px solid var(--gold-bright);background:var(--gold-bg);border-radius:14px;padding:16px 18px;margin-top:12px;font-size:15.5px;line-height:1.6}
+  .wait-callout b{color:var(--gold-strong)}
+  .talk{background:var(--surface2);border-radius:14px;padding:16px 18px;margin-top:12px;font-size:15.5px;line-height:1.6}
+  .talk b{color:var(--gold-strong)}
+
+  /* ---------- Chart / milestones / table ---------- */
+  .chart-wrap{margin-top:18px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+  .legend i{display:inline-block;width:22px;height:4px;border-radius:99px;vertical-align:middle;margin-right:6px}
+  svg.chart{width:100%;height:auto;display:block}
+  .axis{font-size:11px;fill:var(--muted);font-family:"Public Sans",sans-serif}
+  .miles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  @media(max-width:700px){.miles{grid-template-columns:1fr 1fr}}
+  .mile{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+  .mile small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .mile strong{display:block;font-size:19px;margin-top:2px}
+  .mile span{font-size:12.5px;color:var(--muted)}
+  details{margin-top:18px}
+  summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 0;min-height:44px;display:flex;align-items:center}
+  .table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
+  th{text-align:right;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface2)}
+  th:first-child,td:first-child{text-align:left}
+  td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  tr.paying td{background:color-mix(in srgb, var(--gold-bg) 55%, transparent)}
+  tr.retire td{font-weight:800;background:var(--surface2)}
+  @media(max-width:560px){ th:nth-child(3),td:nth-child(3){display:none} table{font-size:13px} td,th{padding:8px 9px} }
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .toast{font-size:14px;font-weight:700;color:var(--green);align-self:center}
+  .app-hidden{display:none !important}
+  .disclaimer{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .disclaimer strong{color:var(--ink)}
+
+  /* ---------- Message CTA band ---------- */
+  .cta{background:var(--band);color:var(--band-ink);border-radius:var(--radius);padding:28px 24px;margin-top:22px;border-bottom:4px solid var(--gold-bright)}
+  .cta h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,36px);margin:0;line-height:1.15}
+  .cta h2 em{font-style:normal;color:var(--gold-bright)}
+  .cta p{color:var(--band-muted);font-size:16px;max-width:640px;margin:10px 0 0}
+  .cta p strong{color:var(--band-ink)}
+  .cta .actions{margin-top:20px}
+  .cta .btn-outline{border-color:#4a4b52}
+
+  /* ---------- Thank-you follow-up (the CRM reply) ---------- */
+  .followup{margin-top:22px}
+  .followup h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(24px,3.6vw,32px);letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+  .followup h2 em{font-style:normal;color:var(--gold-strong)}
+  .followup .intro{color:var(--muted);font-size:15.5px;max-width:700px;margin:8px 0 0}
+  .crm-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  @media(max-width:760px){.crm-steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.crm-steps{grid-template-columns:1fr}}
+  .crm-step{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface2)}
+  .crm-step b{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.02em}
+  .crm-step b i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--band);color:var(--gold-bright);display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .crm-step p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .follow-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media(max-width:760px){.follow-grid{grid-template-columns:1fr}}
+  .msg{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+  .msg h3{margin:0 0 2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-strong);font-weight:800}
+  .msg .subject{font-weight:800;font-size:16.5px;margin:6px 0 10px;line-height:1.35}
+  .msg .body{white-space:pre-line;font-size:15px;line-height:1.6;color:var(--ink)}
+  .msg .sig{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.55}
+  .followup .ready-note{margin-top:14px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;line-height:1.6}
+  .followup .ready-note strong{color:var(--ink)}
+  footer{font-size:13px;color:var(--muted);text-align:center;padding:20px 8px 4px}
+  footer .foot-brand{font-weight:800;color:var(--ink)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO — the attention grabber -->
+  <header class="hero">
+    <div class="brandline">The Wealth Shift Academy and Financial Group, LLC</div>
+    <h1>What if your baby&rsquo;s college fund could grow into a <em>million-dollar retirement?</em></h1>
+    <p class="lede">It starts smaller than you think: a one-time starting amount, a monthly payment about the size of a streaming bundle, and the one thing you can&rsquo;t buy back — <strong>time</strong>. Run your child&rsquo;s numbers below and see what starting early could mean.</p>
+
+    <div class="wait-strip" aria-label="What waiting can cost — example using the plan below at the Moderate 6% scenario">
+      <div class="wait-cell">
+        <small>Start at age 1</small>
+        <strong id="heroStartNow">$0</strong>
+        <span>projected by age 65</span>
+      </div>
+      <div class="wait-cell">
+        <small>Wait until age 11</small>
+        <strong id="heroStartLater">$0</strong>
+        <span>same plan, started 10 years later</span>
+      </div>
+      <div class="wait-cell hot">
+        <small>What waiting could cost</small>
+        <strong id="heroWaitCost">$0</strong>
+        <span>in projected growth, gone</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#calculator">Run my child&rsquo;s numbers</a>
+      <a class="btn btn-outline" href="#message-us">Send us a message</a>
+    </div>
+    <p class="hero-note">Example uses the plan in the calculator below ($5,000 to start + $100/month for 10 years) at the Moderate 6% scenario. Estimates only — not a guarantee. Change the numbers and watch all three figures move.</p>
+  </header>
+
+  <div class="layout" id="calculator">
+    <!-- INPUTS -->
+    <section class="card" aria-label="Plan inputs">
+      <h2>Start here <span>Build your child&rsquo;s plan</span></h2>
+
+      <div class="family-box">
+        <h3>Parent &amp; baby information</h3>
+        <p class="hint">So your illustration is personal — your details ride along in your summary. When you tap Send us a message below, you&rsquo;ll confirm the same details on our secure form so we can reply and call you.</p>
+
+        <label for="parentName">Parent&rsquo;s full name</label>
+        <input type="text" id="parentName" placeholder="e.g. Jordan Smith" autocomplete="off" />
+
+        <div class="two">
+          <div>
+            <label for="parentPhone">Parent&rsquo;s phone number</label>
+            <input type="tel" id="parentPhone" placeholder="(555) 555-5555" autocomplete="off" />
+          </div>
+          <div>
+            <label for="parentEmail">Parent&rsquo;s email</label>
+            <input type="email" id="parentEmail" placeholder="parent@email.com" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <label for="childName">Baby&rsquo;s / child&rsquo;s first name</label>
+      <input type="text" id="childName" placeholder="e.g. Maya" autocomplete="off" />
+
+      <div class="two">
+        <div>
+          <label for="childAge">Baby&rsquo;s / child&rsquo;s age today</label>
+          <input type="number" id="childAge" value="1" min="0" max="17" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="retireAge">Show until age</label>
+          <input type="number" id="retireAge" value="65" min="30" max="75" inputmode="numeric" />
+        </div>
+      </div>
+      <input type="range" id="childAgeRange" min="0" max="17" value="1" aria-label="Child age slider" />
+
+      <label for="lumpSum">One-time starting amount</label>
+      <div class="money"><span>$</span><input type="number" id="lumpSum" value="5000" min="0" step="100" inputmode="decimal" /></div>
+      <div class="chips" data-target="lumpSum">
+        <button class="chip" data-val="1000">$1,000</button>
+        <button class="chip active" data-val="5000">$5,000</button>
+        <button class="chip" data-val="10000">$10,000</button>
+        <button class="chip" data-val="25000">$25,000</button>
+      </div>
+
+      <label for="monthly">Monthly payment</label>
+      <div class="money"><span>$</span><input type="number" id="monthly" value="100" min="0" step="10" inputmode="decimal" /></div>
+      <div class="chips" data-target="monthly">
+        <button class="chip" data-val="50">$50 / mo</button>
+        <button class="chip active" data-val="100">$100 / mo</button>
+        <button class="chip" data-val="150">$150 / mo</button>
+        <button class="chip" data-val="250">$250 / mo</button>
+      </div>
+
+      <label>How many years will you pay?</label>
+      <div class="chips" id="yearChips">
+        <button class="chip" data-years="0">0 years</button>
+        <button class="chip" data-years="5">5 years</button>
+        <button class="chip active" data-years="10">10 years</button>
+        <button class="chip" data-years="15">15 years</button>
+        <button class="chip" data-years="20">20 years</button>
+      </div>
+      <div style="margin-top:12px">
+        <div class="range-row"><span>Payment period</span><b><span id="payYearsLabel">10</span> years</b></div>
+        <input type="range" id="payYears" min="0" max="25" value="10" aria-label="Payment period in years" />
+        <div class="range-row"><span>0 years</span><span>25 years</span></div>
+        <p class="hint" id="payEndHint"></p>
+      </div>
+
+      <div class="rate-box" aria-label="Assumptions — crediting scenarios">
+        <label>Assumptions — three crediting scenarios</label>
+        <p class="hint" style="margin:0 0 6px">Average annual credited interest, compounded monthly on the accumulated balance. All three are always shown together — <strong>Moderate is the headline</strong>, never the only number. Adjust any rate here.</p>
+
+        <div class="assume-row">
+          <div class="assume-head"><div><strong>Conservative</strong><br><span>Lower crediting</span></div><span class="assume-val"><span id="rateConsLabel">4</span>%</span></div>
+          <input type="range" id="rateCons" min="0" max="10" step="0.25" value="4" aria-label="Conservative rate" />
+        </div>
+        <div class="assume-row">
+          <div class="assume-head"><div><strong>Moderate ★ Headline</strong><br><span>The case we lead with</span></div><span class="assume-val"><span id="rateModLabel">6</span>%</span></div>
+          <input type="range" id="rateMod" min="0" max="10" step="0.25" value="6" aria-label="Moderate rate" />
+        </div>
+        <div class="assume-row">
+          <div class="assume-head"><div><strong>Optimistic</strong><br><span>Stronger crediting</span></div><span class="assume-val"><span id="rateOptLabel">8</span>%</span></div>
+          <input type="range" id="rateOpt" min="0" max="10" step="0.25" value="8" aria-label="Optimistic rate" />
+        </div>
+        <p class="hint">Indexed products credit interest based on an index, subject to the policy&rsquo;s cap, floor (often 0%), and participation rate. Defaults: Conservative 4% · Moderate 6% · Optimistic 8%.</p>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <div>
+      <section class="big-result" aria-live="polite">
+        <div class="label" id="bigLabel">Moderate scenario · Projected cash value at age 65</div>
+        <div class="amount" id="bigAmount">$0</div>
+        <div class="sub" id="bigSub"></div>
+      </section>
+
+      <div class="scenarios" id="scenarios" aria-label="Three crediting scenarios"></div>
+      <p class="scen-note">Same family, same payments — <strong>three different crediting outcomes.</strong> Always look at all three. <strong>Illustration only — not a guarantee.</strong></p>
+
+      <div class="stats">
+        <div class="stat"><small>Total family puts in</small><strong id="statPaid">$0</strong><p id="statPaidDetail"></p></div>
+        <div class="stat growth"><small>Projected growth added</small><strong id="statGrowth">$0</strong><p>Interest credited on the growing balance, year after year</p></div>
+        <div class="stat"><small id="statEndLabel">When payments end</small><strong id="statEndVal">$0</strong><p id="statEndDetail"></p></div>
+      </div>
+
+      <div class="wait-callout" id="waitCallout"></div>
+
+      <div class="talk" id="talkTrack"></div>
+
+      <section class="card chart-wrap">
+        <h2>Growth over time <span>All three scenarios — watch compounding do the heavy lifting</span></h2>
+        <div class="legend"><span><i style="background:#8f9299"></i> Conservative</span><span><i style="background:var(--gold-bright)"></i> Moderate (headline)</span><span><i style="background:#2f9e6e"></i> Optimistic</span><span><i style="background:var(--ink)"></i> Total paid in</span></div>
+        <div id="chart"></div>
+        <p class="hint">Milestones below are the Moderate case. The full range at retirement is in the three scenario cards above.</p>
+        <div class="miles" id="miles"></div>
+
+        <details id="tableDetails">
+          <summary>See the Moderate case year by year — every age to retirement →</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Age</th><th>Paid in (total)</th><th>Paid that year</th><th>Cash value</th><th>Growth so far</th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <p class="hint" style="margin-top:8px">Shaded rows = years the family is still paying. Interest each month is figured on the balance at that time — including interest already credited — so growth accelerates as the balance gets bigger.</p>
+        </details>
+
+        <div class="actions">
+          <button class="btn btn-secondary" id="copyBtn">Copy summary</button>
+          <button class="btn btn-secondary" id="downloadBtn">Download summary (.txt)</button>
+          <span class="toast" id="toast" role="status"></span>
+        </div>
+
+        <p class="disclaimer"><strong>Illustration only — not a guarantee.</strong> This calculator shows three hypothetical scenarios — Conservative, Moderate (headline), and Optimistic — using the assumed average annual credited interest for each, compounded monthly on the accumulated balance. An indexed universal life policy credits interest based on changes in an external index, subject to a cap, a floor (often 0%), and a participation rate, and actual cash value also reflects policy charges, cost of insurance, and any loans or withdrawals. Actual results will be higher or lower, and may fall outside this range. Use the carrier&rsquo;s official policy illustration for any recommendation, and review the policy&rsquo;s terms before you decide.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- MESSAGE CTA — wired to the Simplicity CRM form -->
+  <section class="cta" id="message-us">
+    <h2 id="ctaTitle">Like what you see for <em>your child?</em></h2>
+    <p id="ctaText">Send us a message through our secure inquiry form and we&rsquo;ll walk you through how a plan like this actually works — what it costs, what it covers, and how to start. <strong>No pressure, and no obligation.</strong> The form takes less than a minute: your name, phone, and email, plus your child&rsquo;s name and age.</p>
+    <div class="actions">
+      <a class="btn btn-gold" id="msgBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener">Send us a message</a>
+      <a class="btn btn-outline" href="sms:+14709742939">Text us · 470-974-2939</a>
+      <a class="btn btn-outline" href="tel:+14709742939">Call · 470-974-2939</a>
+    </div>
+    <p style="margin-top:14px;font-size:13px;line-height:1.6">Tap <strong style="color:var(--band-ink)">Send us a message</strong> to open the form. When you submit it, you land in our system right away — you&rsquo;ll get the thank-you email and text below automatically, and <strong style="color:var(--band-ink)">we will be giving you a call</strong> to set up your one-on-one family review. Prefer email? Write us at <a href="mailto:info@wsafgroup.com" style="color:var(--gold-bright);font-weight:700">info@wsafgroup.com</a>. Tip: use Copy Summary above first if you want to paste your numbers into the form&rsquo;s notes.</p>
+  </section>
+
+  <!-- THANK-YOU FOLLOW-UP — the CRM reply a parent receives after inquiring -->
+  <section class="card followup" id="thank-you" aria-label="How inquiries are followed up in the CRM">
+    <h2>Yes — every inquiry gets an answer back, <em>right away</em></h2>
+    <p class="intro">Parents don&rsquo;t just send their information into an inbox. The <strong>Send us a message</strong> button above opens our Simplicity form — Simplicity is our CRM — and the moment a parent submits it, the follow-up below runs automatically. This is the exact approved wording.</p>
+
+    <div class="crm-steps" aria-label="What happens after a parent submits the form">
+      <div class="crm-step"><b><i>1</i> Parent submits</b><p>The form collects parent name, phone, and email (required), plus baby&rsquo;s name and age.</p></div>
+      <div class="crm-step"><b><i>2</i> Saved in Simplicity</b><p>A contact is created in the CRM and tagged <strong>Million Dollar Baby Inquiries</strong>, with a notice to our team.</p></div>
+      <div class="crm-step"><b><i>3</i> Thank-you sent</b><p>The email and text below go out to the parent automatically, in their first name — no waiting.</p></div>
+      <div class="crm-step"><b><i>4</i> We call you</b><p>We follow up by phone to set up the one-on-one family review and go over your child&rsquo;s numbers together.</p></div>
+    </div>
+
+    <div class="follow-grid">
+      <div class="msg">
+        <h3>Email — sent automatically</h3>
+        <p class="subject">Subject: Thank You for Reaching Out — Your Child&rsquo;s Head Start</p>
+        <div class="body">Hi [parent&rsquo;s first name],
+
+Thank you for inquiring about giving your child a financial head start with The Wealth Shift Academy and Financial Group.
+
+We received your information, and we will be giving you a call so that we can have a one-on-one family review and go over your child&rsquo;s numbers together.
+
+If you need us sooner, call or text us at 470-974-2939.
+
+Talk soon,</div>
+        <p class="sig">The Wealth Shift Academy and Financial Group, LLC<br>3565 Georgia Hwy 20 SE, Suite D, Conyers, GA 30013</p>
+      </div>
+      <div class="msg">
+        <h3>Text message — sent automatically</h3>
+        <div class="body" style="margin-top:10px">Hi [parent&rsquo;s first name], this is The Wealth Shift Academy. Thank you for inquiring about a financial head start for your child. We will be giving you a call to set up your one-on-one family review. Questions? Call us at 470-974-2939.</div>
+        <p class="sig" style="margin-top:14px">Sent to the mobile number the parent enters on the form. The [parent&rsquo;s first name] fills in from the form automatically.</p>
+      </div>
+    </div>
+    <p class="ready-note"><strong>Both follow-ups are live.</strong> This form is the Simplicity &ldquo;Million Dollar Baby — Save This Family&rdquo; form: submissions create the contact, tag it <strong>Million Dollar Baby Inquiries</strong>, fire the thank-you email and text above, and notify our team so no inquiry sits unanswered. General website inquiries work the same way — the Request Information form sends its own thank-you (&ldquo;Thank You for Reaching Out — The Wealth Shift Academy&rdquo;), tags the contact <strong>Parent Family Inquiries</strong>, and carries the same promise: we received your request and will be giving you a call.</p>
+  </section>
+
+  <footer><span class="foot-brand">The Wealth Shift Academy and Financial Group, LLC</span><br>470-974-2939 · info@wsafgroup.com<br>Estimates on this page are illustrations only — not a guarantee of future results.</footer>
+</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function num(id, fallback){ var v = parseFloat($(id).value); return isNaN(v) ? fallback : v; }
+function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmtRate(r){ return (Math.round(r*100)/100).toString().replace(/\.0+$/,''); }
+
+function project(startAge, retireAge, lump, monthly, payYears, annualRate){
+  var monthlyRate = annualRate / 100 / 12;
+  var balance = lump;
+  var totalPaid = lump;
+  var rows = [{ age: startAge, yearPaid: lump, totalPaid: totalPaid, balance: balance, growth: balance - totalPaid }];
+  var totalMonths = Math.round((retireAge - startAge) * 12);
+  var payMonths = Math.round(payYears * 12);
+  var yearPaid = 0;
+  for (var m = 1; m <= totalMonths; m++){
+    if (m <= payMonths && monthly > 0){ balance += monthly; totalPaid += monthly; yearPaid += monthly; }
+    balance = balance * (1 + monthlyRate);
+    if (m % 12 === 0){
+      rows.push({ age: startAge + m / 12, yearPaid: yearPaid, totalPaid: totalPaid, balance: balance, growth: balance - totalPaid });
+      yearPaid = 0;
+    }
+  }
+  return rows;
+}
+function finalOf(rows){ return rows[rows.length-1]; }
+function valueAt(rows, age){
+  var best = rows[0];
+  for (var i=0;i<rows.length;i++){ if (rows[i].age <= age) best = rows[i]; }
+  return best;
+}
+
+function ptsFor(rows, x, y){ return rows.map(function(r){ return x(r.age).toFixed(1)+','+y(r.balance).toFixed(1); }).join(' '); }
+function buildChart(rowsCons, rowsMod, rowsOpt, startAge, retireAge){
+  var W=720, H=280, PL=58, PR=14, PT=14, PB=34;
+  var maxVal = 0;
+  [rowsCons, rowsMod, rowsOpt].forEach(function(set){ set.forEach(function(r){ maxVal = Math.max(maxVal, r.balance, r.totalPaid); }); });
+  maxVal = maxVal * 1.08 || 1;
+  function x(age){ return PL + (age - startAge) / Math.max(1,(retireAge - startAge)) * (W-PL-PR); }
+  function y(v){ return PT + (1 - v/maxVal) * (H-PT-PB); }
+  var paidPts = rowsMod.map(function(r){ return x(r.age).toFixed(1)+','+y(r.totalPaid).toFixed(1); }).join(' ');
+  var area = 'M'+x(startAge)+','+y(0)+' L'+rowsMod.map(function(r){return x(r.age).toFixed(1)+','+y(r.balance).toFixed(1);}).join(' L')+' L'+x(retireAge)+','+y(0)+' Z';
+  var grid='';
+  for(var g=0; g<=4; g++){
+    var gv = maxVal/1.08 * g/4; var gy = y(gv);
+    var label = gv>=1000000 ? '$'+(gv/1000000).toFixed(gv>=10000000?0:1)+'M' : gv>=1000 ? '$'+Math.round(gv/1000)+'k' : fmt.format(gv);
+    grid += '<line x1="'+PL+'" y1="'+gy+'" x2="'+(W-PR)+'" y2="'+gy+'" stroke="var(--line)" stroke-width="1"/><text class="axis" x="'+(PL-8)+'" y="'+(gy+4)+'" text-anchor="end">'+label+'</text>';
+  }
+  var xlabels='';
+  var step = retireAge-startAge > 50 ? 10 : 5;
+  for(var a=startAge; a<=retireAge; a+=step){ xlabels += '<text class="axis" x="'+x(a)+'" y="'+(H-10)+'" text-anchor="middle">Age '+a+'</text>'; }
+  xlabels += '<text class="axis" x="'+x(retireAge)+'" y="'+(H-10)+'" text-anchor="middle">Age '+retireAge+'</text>';
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart showing Conservative, Moderate and Optimistic projected cash values versus total paid in by age">'
+    + grid
+    + '<path d="'+area+'" fill="var(--gold-bright)" opacity="0.10"/>'
+    + '<polyline points="'+paidPts+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" opacity="0.55"/>'
+    + '<polyline points="'+ptsFor(rowsCons,x,y)+'" fill="none" stroke="#8f9299" stroke-width="2.5" stroke-linejoin="round"/>'
+    + '<polyline points="'+ptsFor(rowsOpt,x,y)+'" fill="none" stroke="#2f9e6e" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 4"/>'
+    + '<polyline points="'+ptsFor(rowsMod,x,y)+'" fill="none" stroke="var(--gold-bright)" stroke-width="3.5" stroke-linejoin="round"/>'
+    + '<circle cx="'+x(retireAge)+'" cy="'+y(finalOf(rowsMod).balance)+'" r="5" fill="var(--gold-bright)"/>'
+    + xlabels + '</svg>';
+}
+
+var lastSummary = '';
+
+function calculate(){
+  var name = $('childName').value.trim();
+  var parentName = $('parentName').value.trim();
+  var parentPhone = $('parentPhone').value.trim();
+  var parentEmail = $('parentEmail').value.trim();
+  var startAge = clamp(Math.round(num('childAge',1)), 0, 17);
+  var retireAge = clamp(Math.round(num('retireAge',65)), startAge+5, 80);
+  var lump = Math.max(0, num('lumpSum', 5000));
+  var monthly = Math.max(0, num('monthly', 100));
+  var payYears = clamp(Math.round(num('payYears',10)), 0, 25);
+  var lumpOnly = payYears === 0;
+  var rateCons = clamp(num('rateCons', 4), 0, 10);
+  var rateMod = clamp(num('rateMod', 6), 0, 10);
+  var rateOpt = clamp(num('rateOpt', 8), 0, 10);
+
+  $('payYearsLabel').textContent = payYears;
+  $('rateConsLabel').textContent = fmtRate(rateCons);
+  $('rateModLabel').textContent = fmtRate(rateMod);
+  $('rateOptLabel').textContent = fmtRate(rateOpt);
+  $('childAgeRange').value = startAge;
+  var endAge = startAge + payYears;
+  $('payEndHint').textContent = lumpOnly
+    ? 'No monthly payments at all — the ' + fmt.format(lump) + ' starting amount is all that ever goes in, and it keeps compounding on its own to age ' + retireAge + '.'
+    : 'Payments run from age ' + startAge + ' to age ' + endAge + ' — then no more payments, and the balance keeps compounding to age ' + retireAge + '.';
+
+  var rowsCons = project(startAge, retireAge, lump, monthly, payYears, rateCons);
+  var rows = project(startAge, retireAge, lump, monthly, payYears, rateMod);
+  var rowsOpt = project(startAge, retireAge, lump, monthly, payYears, rateOpt);
+  var finalCons = finalOf(rowsCons), final = finalOf(rows), finalOpt = finalOf(rowsOpt);
+  var endCons = valueAt(rowsCons, endAge), endRow = valueAt(rows, endAge), endOpt = valueAt(rowsOpt, endAge);
+  var totalPaid = lump + monthly * 12 * payYears;
+  var growth = final.balance - totalPaid;
+  var multiple = totalPaid > 0 ? (final.balance/totalPaid) : 0;
+  var who = name ? name : 'your child';
+
+  /* Hero — cost of waiting, from the family's own numbers */
+  var laterAge = Math.min(startAge + 10, 17);
+  var laterRows = project(laterAge, retireAge, lump, monthly, payYears, rateMod);
+  var laterFinal = finalOf(laterRows).balance;
+  var waitCost = Math.max(0, final.balance - laterFinal);
+  $('heroStartNow').textContent = fmt.format(final.balance);
+  $('heroStartLater').textContent = fmt.format(laterFinal);
+  $('heroWaitCost').textContent = fmt.format(waitCost);
+  document.querySelector('.hero-note').textContent = 'Using your plan below (' + fmt.format(lump) + ' to start' + (lumpOnly ? ', no monthly payments' : ' + ' + fmt.format(monthly) + '/month for ' + payYears + ' years') + ') at the Moderate ' + fmtRate(rateMod) + '% scenario: starting at age ' + startAge + ' vs. waiting until age ' + laterAge + '. Estimates only — not a guarantee. Change the numbers and watch all three figures move.';
+
+  $('bigLabel').textContent = 'Moderate scenario · ' + fmtRate(rateMod) + '% · Projected cash value for ' + who + ' at age ' + retireAge;
+  $('bigAmount').textContent = fmt.format(final.balance);
+  $('bigSub').innerHTML = 'From <strong>' + fmt.format(totalPaid) + ' total paid in</strong> — about <strong>' + multiple.toFixed(1) + '×</strong> what the family put in, at the Moderate ' + fmtRate(rateMod) + '% assumed credit. Range: <strong>' + fmt.format(finalCons.balance) + ' Conservative</strong> to <strong>' + fmt.format(finalOpt.balance) + ' Optimistic</strong>.';
+
+  var scen = [
+    {name:'Conservative', rate:rateCons, final:finalCons, end:endCons, headline:false},
+    {name:'Moderate', rate:rateMod, final:final, end:endRow, headline:true},
+    {name:'Optimistic', rate:rateOpt, final:finalOpt, end:endOpt, headline:false}
+  ];
+  $('scenarios').innerHTML = scen.map(function(s){
+    return '<div class="scenario'+(s.headline?' headline':'')+'">'
+      + (s.headline ? '<span class="scenario-badge">★ Headline</span>' : '')
+      + '<small>'+s.name+' <em>'+fmtRate(s.rate)+'% / yr</em></small>'
+      + '<strong>'+fmt.format(s.final.balance)+'</strong>'
+      + '<p>at age '+retireAge+' · <b>'+fmt.format(s.final.balance-totalPaid)+' growth</b> over '+fmt.format(totalPaid)+' paid in<br>'+(lumpOnly ? 'Starting amount (age '+endAge+')' : 'At end of payments (age '+endAge+')')+': <b>'+fmt.format(s.end.balance)+'</b></p>'
+      + '</div>';
+  }).join('');
+
+  $('statPaid').textContent = fmt.format(totalPaid);
+  $('statPaidDetail').textContent = lumpOnly
+    ? fmt.format(lump) + ' to start — no monthly payments'
+    : fmt.format(lump) + ' to start + ' + fmt.format(monthly) + '/mo × ' + payYears + ' yrs';
+  $('statGrowth').textContent = fmt.format(growth);
+  $('statEndLabel').textContent = lumpOnly ? 'Starting amount only' : 'When payments end';
+  $('statEndVal').textContent = fmt.format(endRow.balance);
+  $('statEndDetail').textContent = lumpOnly
+    ? 'Moderate · The ' + fmt.format(lump) + ' starting amount at age ' + endAge + ' — then it keeps growing for ' + (retireAge - endAge) + ' more years with nothing else paid in'
+    : 'Moderate · At age ' + endAge + ', when payments stop — then it keeps growing for ' + (retireAge - endAge) + ' more years with nothing else paid in';
+
+  $('waitCallout').innerHTML = '⏳ <b>What waiting could cost:</b> start this same plan at age ' + startAge + ' and the Moderate case projects <b>' + fmt.format(final.balance) + '</b> by age ' + retireAge + '. Wait until age ' + laterAge + ' to start the identical plan and it projects <b>' + fmt.format(laterFinal) + '</b> — a difference of <b>' + fmt.format(waitCost) + '</b>. Same payments. The only thing that changed is <b>when you started</b>.';
+
+  $('talkTrack').innerHTML = lumpOnly
+    ? '<b>What this means, in plain words:</b> you start ' + who + ' with <b>' + fmt.format(lump) + '</b> and add <b>nothing more — no monthly payments at all</b>. That ' + fmt.format(lump) + ' is all you ever put in, and compounding does the rest. Three pictures, not one promise: <b>Conservative at ' + fmtRate(rateCons) + '%: ' + fmt.format(finalCons.balance) + '</b>, <b>Moderate at ' + fmtRate(rateMod) + '%: ' + fmt.format(final.balance) + '</b>, and <b>Optimistic at ' + fmtRate(rateOpt) + '%: ' + fmt.format(finalOpt.balance) + '</b> by age ' + retireAge + ' — all from that one starting amount compounding on the full balance, year after year.'
+    : '<b>What this means, in plain words:</b> you start ' + who + ' with <b>' + fmt.format(lump) + '</b> and add <b>' + fmt.format(monthly) + ' a month for ' + payYears + ' years</b> — ' + fmt.format(totalPaid) + ' total out of pocket — and then you stop paying. Three pictures, not one promise: <b>Conservative at ' + fmtRate(rateCons) + '%: ' + fmt.format(finalCons.balance) + '</b>, <b>Moderate at ' + fmtRate(rateMod) + '%: ' + fmt.format(final.balance) + '</b>, and <b>Optimistic at ' + fmtRate(rateOpt) + '%: ' + fmt.format(finalOpt.balance) + '</b> by age ' + retireAge + ' — all from compounding on the full balance, with nothing more paid in after age ' + endAge + '.';
+
+  $('chart').innerHTML = buildChart(rowsCons, rows, rowsOpt, startAge, retireAge);
+
+  var mileAges = [
+    {label:'Age 18 · Moderate', age:18, note:'College / first steps'},
+    lumpOnly
+      ? {label:'Starting amount · Age '+endAge, age:endAge, note:'Lump sum only — nothing more paid in'}
+      : {label:'Payments end · Age '+endAge, age:endAge, note:payYears+' years of paying, done'},
+    {label:'Age 40 · Moderate', age:40, note:'Mid-career'},
+    {label:'Age '+retireAge+' · Moderate', age:retireAge, note:'Retirement'}
+  ];
+  var mileAgesSorted = mileAges.slice().sort(function(a,b){ return a.age - b.age; });
+  var seen = {};
+  $('miles').innerHTML = mileAgesSorted.filter(function(m){ if(m.age < startAge || m.age > retireAge || seen[m.age]) return false; seen[m.age]=1; return true; }).map(function(m){
+    var r = valueAt(rows, m.age);
+    return '<div class="mile"><small>'+m.label+'</small><strong>'+fmt.format(r.balance)+'</strong><span>'+m.note+' · '+fmt.format(r.totalPaid)+' paid in</span></div>';
+  }).join('');
+
+  $('tbody').innerHTML = rows.slice(1).map(function(r){
+    var cls = r.age <= endAge ? 'paying' : (r.age===retireAge ? 'retire' : '');
+    return '<tr class="'+cls+'"><td><strong>Age '+r.age+'</strong></td><td>'+fmt.format(r.totalPaid)+'</td><td>'+fmt.format(r.yearPaid)+'</td><td><strong>'+fmt.format(r.balance)+'</strong></td><td>'+fmt.format(r.growth)+'</td></tr>';
+  }).join('');
+
+  lastSummary = 'THE WEALTH SHIFT ACADEMY — A FINANCIAL HEAD START FOR YOUR CHILD (Illustration only — not a guarantee)\n'
+    + 'FAMILY\n'
+    + 'Parent: ' + (parentName || '(not provided)') + '\n'
+    + 'Parent phone: ' + (parentPhone || '(not provided)') + '\n'
+    + 'Parent email: ' + (parentEmail || '(not provided)') + '\n'
+    + 'Child: ' + (name || '(not named)') + ', age ' + startAge + ' today\n\n'
+    + 'PLAN\n'
+    + 'Starting amount: ' + fmt.format(lump) + '\n'
+    + (lumpOnly ? 'Monthly payment: none — starting amount only, nothing more paid in\n' : 'Monthly payment: ' + fmt.format(monthly) + ' for ' + payYears + ' years (to age ' + endAge + ')\n')
+    + 'Total paid in: ' + fmt.format(totalPaid) + '\n\n'
+    + 'THREE SCENARIOS at age ' + retireAge + ' (average annual credited interest, compounded monthly on the accumulated balance):\n'
+    + '• Conservative ' + fmtRate(rateCons) + '%: ' + fmt.format(finalCons.balance) + '\n'
+    + '• Moderate ' + fmtRate(rateMod) + '% — HEADLINE: ' + fmt.format(final.balance) + ' (growth over paid-in: ' + fmt.format(growth) + ')\n'
+    + '• Optimistic ' + fmtRate(rateOpt) + '%: ' + fmt.format(finalOpt.balance) + '\n\n'
+    + 'COST OF WAITING (Moderate): starting at age ' + startAge + ' projects ' + fmt.format(final.balance) + ' by age ' + retireAge + '; waiting until age ' + laterAge + ' projects ' + fmt.format(laterFinal) + ' — a difference of ' + fmt.format(waitCost) + '.\n\n'
+    + 'Illustration only — not a guarantee. Actual indexed crediting depends on the policy\'s cap, floor, and participation rate, and cash value reflects policy charges. See the carrier\'s official illustration.';
+
+  /* Message CTA — opens the live Simplicity CRM form (Save This Family).
+     The form creates the contact and fires the thank-you email + text.
+     Keep the href on the form; only the label personalizes with the child's name. */
+  $('ctaTitle').innerHTML = name
+    ? 'Like what you see for <em>' + esc(name) + '?</em>'
+    : 'Like what you see for <em>your child?</em>';
+  $('msgBtn').href = 'https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m';
+  $('msgBtn').textContent = name ? 'Send us a message about ' + name + '’s plan' : 'Send us a message';
+}
+
+['parentName','parentPhone','parentEmail','childName','childAge','retireAge','lumpSum','monthly','payYears','rateCons','rateMod','rateOpt'].forEach(function(id){
+  $(id).addEventListener('input', calculate);
+  $(id).addEventListener('change', calculate);
+});
+$('childAgeRange').addEventListener('input', function(){ $('childAge').value = this.value; calculate(); });
+$('childAge').addEventListener('input', function(){ $('childAgeRange').value = this.value; });
+
+document.querySelectorAll('.chips[data-target]').forEach(function(group){
+  group.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var target = group.getAttribute('data-target');
+      $(target).value = chip.getAttribute('data-val');
+      group.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      calculate();
+    });
+  });
+});
+document.querySelectorAll('#yearChips .chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    $('payYears').value = chip.getAttribute('data-years');
+    document.querySelectorAll('#yearChips .chip').forEach(function(c){ c.classList.remove('active'); });
+    chip.classList.add('active');
+    calculate();
+  });
+});
+$('payYears').addEventListener('input', function(){
+  document.querySelectorAll('#yearChips .chip').forEach(function(c){
+    c.classList.toggle('active', c.getAttribute('data-years') === $('payYears').value);
+  });
+});
+
+$('copyBtn').addEventListener('click', function(){
+  function done(){ $('toast').textContent = 'Copied ✓'; setTimeout(function(){ $('toast').textContent=''; }, 3500); }
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = lastSummary; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ $('toast').textContent = 'Copy not available — use Download instead.'; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastSummary).then(done).catch(fallback); } else { fallback(); }
+});
+$('downloadBtn').addEventListener('click', function(){
+  var blob = new Blob([lastSummary], {type:'text/plain'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'child-head-start-summary.txt'; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  $('toast').textContent = 'Summary downloaded ✓';
+  setTimeout(function(){ $('toast').textContent=''; }, 3500);
+});
+calculate();
+</script>
+</body>
+</html>
