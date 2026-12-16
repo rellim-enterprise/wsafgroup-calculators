@@ -744,11 +744,12 @@
               </details>
 
               <div class="actions">
-                <button type="button" class="abtn primary" id="c-copyBtn">Copy summary for the parent</button>
+                <a class="abtn primary" id="c-submitBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">Submit — Save This Family</a>
+                <button type="button" class="abtn secondary" id="c-copyBtn">Copy summary for the parent</button>
                 <button type="button" class="abtn secondary" id="c-downloadBtn">Download summary (.txt)</button>
                 <span class="toast" id="c-toast" role="status"></span>
               </div>
-              <p class="hint" style="margin-top:10px">The family's information is captured in the copy/download summary — and if you print this page from your browser while this calculator is open, it prints as a clean one-page illustration, with no menus or buttons on it.</p>
+              <p class="hint" style="margin-top:10px"><strong>Submit saves the family's information with The Wealth Shift Academy</strong> so we can keep their numbers and follow up with them. The copy/download summary is for the family to keep — and if you print this page from your browser while this calculator is open, it prints as a clean one-page illustration, with no menus or buttons on it.</p>
 
               <p class="disclaimer"><strong>Illustration only — not a guarantee.</strong> This calculator shows three hypothetical scenarios — Conservative, Moderate (headline), and Optimistic — using the assumed average annual credited interest for each, compounded monthly on the accumulated balance. An indexed universal life policy credits interest based on changes in an external index, subject to a cap, a floor (often 0%), and a participation rate, and actual cash value also reflects policy charges, cost of insurance, and any loans or withdrawals. Actual results will be higher or lower, and may fall outside this range. Use the carrier's official policy illustration for any recommendation, and review the policy's terms with the family before they decide.</p>
             </div>
@@ -757,6 +758,7 @@
               <h3>Give them the head start</h3>
               <p>Programs like our Million Dollar Baby approach are built for exactly this. Let's look at what fits your child and your budget.</p>
               <div class="btns">
+                <a class="btn gold" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener">Submit — Save This Family</a>
                 <a class="btn gold" href="tel:+14709742939">Call (470) 974-2939</a>
                 <a class="btn ghost" href="mailto:info@wsafgroup.com?subject=Child%20head%20start%20calculator%20—%20I%27d%20like%20to%20talk">Email us</a>
               </div>
@@ -1255,6 +1257,15 @@
           });
         });
 
+        $("c-submitBtn").addEventListener("click", function () {
+          var base = "https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m";
+          var params = [];
+          var nm = $("c-parentName").value.trim(), ph = $("c-parentPhone").value.trim(), em = $("c-parentEmail").value.trim();
+          if (nm) params.push("name=" + encodeURIComponent(nm));
+          if (ph) params.push("phone=" + encodeURIComponent(ph));
+          if (em) params.push("email=" + encodeURIComponent(em));
+          this.href = params.length ? base + "?" + params.join("&") : base;
+        });
         $("c-copyBtn").addEventListener("click", function () {
           function done() { $("c-toast").textContent = "Copied ✓ Share it with the parent."; setTimeout(function () { $("c-toast").textContent = ""; }, 3500); }
           function fallback() {
