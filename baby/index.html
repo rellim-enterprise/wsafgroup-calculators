@@ -215,7 +215,7 @@
 
     <div class="hero-cta">
       <a class="btn btn-gold" href="#calculator">Run my child&rsquo;s numbers</a>
-      <a class="btn btn-outline" href="#message-us">Send us a message</a>
+      <a class="btn btn-outline" href="#message-us">Submit — Save This Family</a>
     </div>
     <p class="hero-note">Example uses the plan in the calculator below ($5,000 to start + $100/month for 10 years) at the Moderate 6% scenario. Estimates only — not a guarantee. Change the numbers and watch all three figures move.</p>
   </header>
@@ -227,7 +227,7 @@
 
       <div class="family-box">
         <h3>Parent &amp; baby information</h3>
-        <p class="hint">So your illustration is personal — your details ride along in your summary. When you tap Send us a message below, you&rsquo;ll confirm the same details on our secure form so we can reply and call you.</p>
+        <p class="hint">So your illustration is personal — your details ride along in your summary. When you tap Submit below, your name, phone, and email carry over to our secure form so we can keep your information, reply, and call you.</p>
 
         <label for="parentName">Parent&rsquo;s full name</label>
         <input type="text" id="parentName" placeholder="e.g. Jordan Smith" autocomplete="off" />
@@ -352,6 +352,7 @@
         </details>
 
         <div class="actions">
+          <a class="btn btn-gold" id="submitBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">Submit — Save This Family</a>
           <button class="btn btn-secondary" id="copyBtn">Copy summary</button>
           <button class="btn btn-secondary" id="downloadBtn">Download summary (.txt)</button>
           <span class="toast" id="toast" role="status"></span>
@@ -365,19 +366,19 @@
   <!-- MESSAGE CTA — wired to the Simplicity CRM form -->
   <section class="cta" id="message-us">
     <h2 id="ctaTitle">Like what you see for <em>your child?</em></h2>
-    <p id="ctaText">Send us a message through our secure inquiry form and we&rsquo;ll walk you through how a plan like this actually works — what it costs, what it covers, and how to start. <strong>No pressure, and no obligation.</strong> The form takes less than a minute: your name, phone, and email, plus your child&rsquo;s name and age.</p>
+    <p id="ctaText">Tap Submit to send us your information through our secure inquiry form and we&rsquo;ll walk you through how a plan like this actually works — what it costs, what it covers, and how to start. <strong>No pressure, and no obligation.</strong> The form takes less than a minute: your name, phone, and email, plus your child&rsquo;s name and age.</p>
     <div class="actions">
-      <a class="btn btn-gold" id="msgBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener">Send us a message</a>
+      <a class="btn btn-gold" id="msgBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener">Submit — Save This Family</a>
       <a class="btn btn-outline" href="sms:+14709742939">Text us · 470-974-2939</a>
       <a class="btn btn-outline" href="tel:+14709742939">Call · 470-974-2939</a>
     </div>
-    <p style="margin-top:14px;font-size:13px;line-height:1.6">Tap <strong style="color:var(--band-ink)">Send us a message</strong> to open the form. When you submit it, you land in our system right away — you&rsquo;ll get the thank-you email and text below automatically, and <strong style="color:var(--band-ink)">we will be giving you a call</strong> to set up your one-on-one family review. Prefer email? Write us at <a href="mailto:info@wsafgroup.com" style="color:var(--gold-bright);font-weight:700">info@wsafgroup.com</a>. Tip: use Copy Summary above first if you want to paste your numbers into the form&rsquo;s notes.</p>
+    <p style="margin-top:14px;font-size:13px;line-height:1.6">Tap <strong style="color:var(--band-ink)">Submit — Save This Family</strong> and your name, phone, and email carry over to the form. When you send it, you land in our system right away — you&rsquo;ll get the thank-you email and text below automatically, and <strong style="color:var(--band-ink)">we will be giving you a call</strong> to set up your one-on-one family review. Prefer email? Write us at <a href="mailto:info@wsafgroup.com" style="color:var(--gold-bright);font-weight:700">info@wsafgroup.com</a>. Tip: use Copy Summary above first if you want to paste your numbers into the form&rsquo;s notes.</p>
   </section>
 
   <!-- THANK-YOU FOLLOW-UP — the CRM reply a parent receives after inquiring -->
   <section class="card followup" id="thank-you" aria-label="How inquiries are followed up in the CRM">
     <h2>Yes — every inquiry gets an answer back, <em>right away</em></h2>
-    <p class="intro">Parents don&rsquo;t just send their information into an inbox. The <strong>Send us a message</strong> button above opens our Simplicity form — Simplicity is our CRM — and the moment a parent submits it, the follow-up below runs automatically. This is the exact approved wording.</p>
+    <p class="intro">Parents don&rsquo;t just send their information into an inbox. The <strong>Submit — Save This Family</strong> button above opens our Simplicity form — Simplicity is our CRM — and the moment a parent submits it, the follow-up below runs automatically. This is the exact approved wording.</p>
 
     <div class="crm-steps" aria-label="What happens after a parent submits the form">
       <div class="crm-step"><b><i>1</i> Parent submits</b><p>The form collects parent name, phone, and email (required), plus baby&rsquo;s name and age.</p></div>
@@ -604,9 +605,20 @@ function calculate(){
   $('ctaTitle').innerHTML = name
     ? 'Like what you see for <em>' + esc(name) + '?</em>'
     : 'Like what you see for <em>your child?</em>';
-  $('msgBtn').href = 'https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m';
-  $('msgBtn').textContent = name ? 'Send us a message about ' + name + '’s plan' : 'Send us a message';
+  $('msgBtn').textContent = 'Submit — Save This Family';
 }
+
+['submitBtn','msgBtn'].forEach(function(id){
+  $(id).addEventListener('click', function(){
+    var base = 'https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m';
+    var params = [];
+    var nm = $('parentName').value.trim(), ph = $('parentPhone').value.trim(), em = $('parentEmail').value.trim();
+    if (nm) params.push('name=' + encodeURIComponent(nm));
+    if (ph) params.push('phone=' + encodeURIComponent(ph));
+    if (em) params.push('email=' + encodeURIComponent(em));
+    this.href = params.length ? base + '?' + params.join('&') : base;
+  });
+});
 
 ['parentName','parentPhone','parentEmail','childName','childAge','retireAge','lumpSum','monthly','payYears','rateCons','rateMod','rateOpt'].forEach(function(id){
   $(id).addEventListener('input', calculate);
