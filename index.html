@@ -254,6 +254,7 @@
       @media (max-width: 560px) { .chart-card th:nth-child(3), .chart-card td:nth-child(3) { display: none; } .chart-card table { font-size: .82rem; } .chart-card td, .chart-card th { padding: 7px 9px; } }
       .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
       .abtn { border: none; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; min-height: 48px; }
+      a.abtn { text-decoration: none; display: inline-flex; align-items: center; }
       .abtn.primary { background: var(--gold-bright); color: #171400; }
       .abtn.secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
       .abtn:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
@@ -365,6 +366,24 @@
                 <label for="r-goal">Your retirement goal</label>
                 <div class="money"><input type="number" id="r-goal" value="1000000" min="0" step="10000" inputmode="decimal"></div>
               </div>
+              <div class="family-box">
+                <h3>Your contact information</h3>
+                <p class="hint">When you tap Submit, your name, phone, and email carry over to our form so The Wealth Shift Academy can follow up about your numbers.</p>
+                <div class="field">
+                  <label for="r-fullName">Full name</label>
+                  <input type="text" id="r-fullName" placeholder="e.g. Jordan Smith" autocomplete="name">
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="r-phone">Phone number</label>
+                    <input type="tel" id="r-phone" placeholder="(555) 555-5555" autocomplete="tel">
+                  </div>
+                  <div class="field">
+                    <label for="r-email">Email address</label>
+                    <input type="email" id="r-email" placeholder="you@email.com" autocomplete="email">
+                  </div>
+                </div>
+              </div>
             </form>
           </div>
           <div class="card" aria-live="polite">
@@ -387,10 +406,18 @@
               <svg id="r-chart" viewBox="0 0 320 120" role="img" aria-label="Chart of projected savings balance by age"></svg>
               <div class="chart-axis"><span id="r-axis-start"></span><span id="r-axis-end"></span></div>
             </div>
+            <div class="actions">
+              <a class="abtn primary lead-submit" id="r-submitBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="r-fullName" data-phone="r-phone" data-email="r-email">Request Your Personalized Retirement Review</a>
+              <button type="button" class="abtn secondary" id="r-copyBtn">Copy Summary</button>
+              <button type="button" class="abtn secondary" id="r-downloadBtn">Download Summary</button>
+              <span class="toast" id="r-toast" role="status"></span>
+            </div>
+            <p class="hint" style="margin-top:10px"><strong>Submit sends your contact information to The Wealth Shift Academy</strong> so we can follow up. Copy or download the summary if you want to keep these numbers.</p>
             <div class="cta">
               <h3>Want a plan behind the number?</h3>
               <p>A projection is a starting point. Sit down with The Wealth Shift Academy and we will map out the steps to close the gap — at no cost for the first conversation.</p>
               <div class="btns">
+                <a class="btn gold lead-submit" id="r-submitCta" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="r-fullName" data-phone="r-phone" data-email="r-email">Request Your Personalized Retirement Review</a>
                 <a class="btn gold" href="tel:+14709742939">Call (470) 974-2939</a>
                 <a class="btn ghost" href="mailto:info@wsafgroup.com?subject=Retirement%20calculator%20—%20I%27d%20like%20to%20talk">Email us</a>
               </div>
@@ -447,6 +474,24 @@
                 <div class="money"><input type="number" id="d-spend" value="60000" min="0" step="1000" inputmode="decimal"></div>
                 <span class="hint">What you'd like to live on each year, all-in. We'll check whether the 4% rule covers it — and how long your savings last at that pace.</span>
               </div>
+              <div class="family-box">
+                <h3>Your contact information</h3>
+                <p class="hint">When you tap Submit, your name, phone, and email carry over to our form so The Wealth Shift Academy can follow up about your numbers.</p>
+                <div class="field">
+                  <label for="d-fullName">Full name</label>
+                  <input type="text" id="d-fullName" placeholder="e.g. Jordan Smith" autocomplete="name">
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="d-phone">Phone number</label>
+                    <input type="tel" id="d-phone" placeholder="(555) 555-5555" autocomplete="tel">
+                  </div>
+                  <div class="field">
+                    <label for="d-email">Email address</label>
+                    <input type="email" id="d-email" placeholder="you@email.com" autocomplete="email">
+                  </div>
+                </div>
+              </div>
             </form>
           </div>
           <div class="card" aria-live="polite">
@@ -471,10 +516,18 @@
               <svg id="d-chart" viewBox="0 0 320 120" role="img" aria-label="Chart of projected savings balance during retirement while spending the amount entered"></svg>
               <div class="chart-axis"><span id="d-axis-start"></span><span id="d-axis-end"></span></div>
             </div>
+            <div class="actions">
+              <a class="abtn primary lead-submit" id="d-submitBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="d-fullName" data-phone="d-phone" data-email="d-email">Request Your Personalized Retirement Income Review</a>
+              <button type="button" class="abtn secondary" id="d-copyBtn">Copy Summary</button>
+              <button type="button" class="abtn secondary" id="d-downloadBtn">Download Summary</button>
+              <span class="toast" id="d-toast" role="status"></span>
+            </div>
+            <p class="hint" style="margin-top:10px"><strong>Submit sends your contact information to The Wealth Shift Academy</strong> so we can follow up. Copy or download the summary if you want to keep these numbers.</p>
             <div class="cta">
               <h3>Want your retirement income mapped out?</h3>
               <p>The 4% rule is a starting point, not a plan. Sit down with The Wealth Shift Academy and we'll look at your full picture — savings, Social Security, and protection — at no cost for the first conversation.</p>
               <div class="btns">
+                <a class="btn gold lead-submit" id="d-submitCta" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="d-fullName" data-phone="d-phone" data-email="d-email">Request Your Personalized Retirement Income Review</a>
                 <a class="btn gold" href="tel:+14709742939">Call (470) 974-2939</a>
                 <a class="btn ghost" href="mailto:info@wsafgroup.com?subject=Retirement%20income%20calculator%20—%20I%27d%20like%20to%20talk">Email us</a>
               </div>
@@ -523,6 +576,24 @@
                 <label for="i-assets">Savings &amp; assets your family could use</label>
                 <div class="money"><input type="number" id="i-assets" value="50000" min="0" step="1000" inputmode="decimal"></div>
               </div>
+              <div class="family-box">
+                <h3>Your contact information</h3>
+                <p class="hint">When you tap Submit, your name, phone, and email carry over to our form so The Wealth Shift Academy can follow up about your numbers.</p>
+                <div class="field">
+                  <label for="i-fullName">Full name</label>
+                  <input type="text" id="i-fullName" placeholder="e.g. Jordan Smith" autocomplete="name">
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="i-phone">Phone number</label>
+                    <input type="tel" id="i-phone" placeholder="(555) 555-5555" autocomplete="tel">
+                  </div>
+                  <div class="field">
+                    <label for="i-email">Email address</label>
+                    <input type="email" id="i-email" placeholder="you@email.com" autocomplete="email">
+                  </div>
+                </div>
+              </div>
             </form>
           </div>
           <div class="card" aria-live="polite">
@@ -540,10 +611,18 @@
               <div class="row"><span class="rk">Total need before what you have</span><span class="rv" id="i-r-total">$0</span></div>
               <div class="row"><span class="rk">Less: coverage &amp; assets you already have</span><span class="rv" id="i-r-have">$0</span></div>
             </div>
+            <div class="actions">
+              <a class="abtn primary lead-submit" id="i-submitBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="i-fullName" data-phone="i-phone" data-email="i-email">Request Your Personalized Protection Review</a>
+              <button type="button" class="abtn secondary" id="i-copyBtn">Copy Summary</button>
+              <button type="button" class="abtn secondary" id="i-downloadBtn">Download Summary</button>
+              <span class="toast" id="i-toast" role="status"></span>
+            </div>
+            <p class="hint" style="margin-top:10px"><strong>Submit sends your contact information to The Wealth Shift Academy</strong> so we can follow up. Copy or download the summary if you want to keep these numbers.</p>
             <div class="cta">
               <h3>Not sure where to start?</h3>
               <p>Coverage is only half the picture — the right type of policy matters just as much. We will walk through your options plainly, with no pressure.</p>
               <div class="btns">
+                <a class="btn gold lead-submit" id="i-submitCta" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="i-fullName" data-phone="i-phone" data-email="i-email">Request Your Personalized Protection Review</a>
                 <a class="btn gold" href="tel:+14709742939">Call (470) 974-2939</a>
                 <a class="btn ghost" href="mailto:info@wsafgroup.com?subject=Life%20insurance%20calculator%20—%20I%27d%20like%20to%20talk">Email us</a>
               </div>
@@ -578,6 +657,24 @@
                 <div class="pct"><input type="number" id="s-rate" value="6" min="0" max="15" step="0.25" inputmode="decimal"></div>
                 <span class="hint">A planning assumption for illustration — actual results vary.</span>
               </div>
+              <div class="family-box">
+                <h3>Your contact information</h3>
+                <p class="hint">When you tap Submit, your name, phone, and email carry over to our form so The Wealth Shift Academy can follow up about your numbers.</p>
+                <div class="field">
+                  <label for="s-fullName">Full name</label>
+                  <input type="text" id="s-fullName" placeholder="e.g. Jordan Smith" autocomplete="name">
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="s-phone">Phone number</label>
+                    <input type="tel" id="s-phone" placeholder="(555) 555-5555" autocomplete="tel">
+                  </div>
+                  <div class="field">
+                    <label for="s-email">Email address</label>
+                    <input type="email" id="s-email" placeholder="you@email.com" autocomplete="email">
+                  </div>
+                </div>
+              </div>
             </form>
           </div>
           <div class="card" aria-live="polite">
@@ -596,10 +693,18 @@
               <svg id="s-chart" viewBox="0 0 320 120" role="img" aria-label="Chart of projected savings balance by year"></svg>
               <div class="chart-axis"><span>Today</span><span id="s-axis-end"></span></div>
             </div>
+            <div class="actions">
+              <a class="abtn primary lead-submit" id="s-submitBtn" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="s-fullName" data-phone="s-phone" data-email="s-email">Request Your Personalized Savings Review</a>
+              <button type="button" class="abtn secondary" id="s-copyBtn">Copy Summary</button>
+              <button type="button" class="abtn secondary" id="s-downloadBtn">Download Summary</button>
+              <span class="toast" id="s-toast" role="status"></span>
+            </div>
+            <p class="hint" style="margin-top:10px"><strong>Submit sends your contact information to The Wealth Shift Academy</strong> so we can follow up. Copy or download the summary if you want to keep these numbers.</p>
             <div class="cta">
               <h3>Ready to put a habit to work?</h3>
               <p>We can help you choose where steady monthly saving fits your family's finances — and what it could build over time.</p>
               <div class="btns">
+                <a class="btn gold lead-submit" id="s-submitCta" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="s-fullName" data-phone="s-phone" data-email="s-email">Request Your Personalized Savings Review</a>
                 <a class="btn gold" href="tel:+14709742939">Call (470) 974-2939</a>
                 <a class="btn ghost" href="mailto:info@wsafgroup.com?subject=Savings%20calculator%20—%20I%27d%20like%20to%20talk">Email us</a>
               </div>
@@ -758,7 +863,7 @@
               <h3>Give them the head start</h3>
               <p>Programs like our Million Dollar Baby approach are built for exactly this. Let's look at what fits your child and your budget.</p>
               <div class="btns">
-                <a class="btn gold" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener">Submit — Save This Family</a>
+                <a class="btn gold lead-submit" id="c-submitCta" href="https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m" target="_blank" rel="noopener" data-name="c-parentName" data-phone="c-parentPhone" data-email="c-parentEmail">Submit — Save This Family</a>
                 <a class="btn gold" href="tel:+14709742939">Call (470) 974-2939</a>
                 <a class="btn ghost" href="mailto:info@wsafgroup.com?subject=Child%20head%20start%20calculator%20—%20I%27d%20like%20to%20talk">Email us</a>
               </div>
@@ -902,6 +1007,23 @@
         setText("r-axis-start", "Age " + age);
         setText("r-axis-end", "Age " + retireAge);
         drawChart("r-chart", yearlySeries(current, monthly, rate, years));
+        rLastSummary = "THE WEALTH SHIFT ACADEMY — RETIREMENT SAVINGS SUMMARY (Illustration only — not a guarantee)\n"
+          + "Name: " + (document.getElementById("r-fullName").value.trim() || "(not provided)") + "\n"
+          + "Phone: " + (document.getElementById("r-phone").value.trim() || "(not provided)") + "\n"
+          + "Email: " + (document.getElementById("r-email").value.trim() || "(not provided)") + "\n\n"
+          + "Current age: " + age + "\n"
+          + "Retirement age: " + retireAge + "\n"
+          + "Years of saving: " + years + "\n"
+          + "Savings now: " + fmt.format(current) + "\n"
+          + "Monthly contribution: " + fmt.format(monthly) + "\n"
+          + "Yearly growth assumption: " + rate + "%\n"
+          + "Retirement goal: " + fmt.format(goal) + "\n\n"
+          + "Projected savings at retirement: " + fmt.format(fv) + "\n"
+          + "Total you put in: " + fmt.format(contrib) + "\n"
+          + "Growth on your money: " + fmt.format(growth) + "\n"
+          + document.getElementById("r-gap-label").textContent + ": " + document.getElementById("r-gap").textContent + "\n"
+          + "Monthly amount that would hit your goal: " + document.getElementById("r-needed").textContent + "\n\n"
+          + "Illustration only — not a guarantee. For a plan based on your full picture, talk with The Wealth Shift Academy.";
       }
       pair("r-monthly", "r-monthly-range");
       document.getElementById("form-retire").addEventListener("input", calcRetire);
@@ -976,6 +1098,27 @@
         setText("d-axis-start", "Age " + retireAge);
         setText("d-axis-end", "Age " + lastAge);
         drawChart("d-chart", series);
+        dLastSummary = "THE WEALTH SHIFT ACADEMY — RETIREMENT INCOME SUMMARY (Illustration only — not a guarantee)\n"
+          + "Name: " + (document.getElementById("d-fullName").value.trim() || "(not provided)") + "\n"
+          + "Phone: " + (document.getElementById("d-phone").value.trim() || "(not provided)") + "\n"
+          + "Email: " + (document.getElementById("d-email").value.trim() || "(not provided)") + "\n\n"
+          + "Current age: " + age + "\n"
+          + "Retirement age: " + retireAge + "\n"
+          + "Savings now: " + fmt.format(current) + "\n"
+          + "Monthly contribution until retirement: " + fmt.format(monthly) + "\n"
+          + "Yearly growth before retirement: " + rate + "%\n"
+          + "Yearly growth during retirement: " + retRate + "%\n"
+          + "Withdrawal rate: " + wrate + "%\n"
+          + "Other yearly income: " + fmt.format(other) + "\n"
+          + "Yearly spending wanted: " + fmt.format(spend) + "\n\n"
+          + "Savings at retirement: " + fmt.format(nest) + "\n"
+          + "Yearly income from savings: " + document.getElementById("d-income").textContent + "\n"
+          + "Monthly income from savings: " + document.getElementById("d-monthly-out-res").textContent + "\n"
+          + "Total yearly income in retirement: " + document.getElementById("d-total").textContent + "\n"
+          + "Savings needed for the spending you want: " + document.getElementById("d-needed").textContent + "\n"
+          + document.getElementById("d-gap-label").textContent + ": " + document.getElementById("d-gap").textContent + "\n"
+          + document.getElementById("d-lasts-label").textContent + ": " + document.getElementById("d-lasts").textContent + "\n\n"
+          + "Illustration only — not a guarantee. For a plan based on your full picture, talk with The Wealth Shift Academy.";
       }
       pair("d-monthly", "d-monthly-range");
       pair("d-wrate", "d-wrate-range");
@@ -1001,6 +1144,23 @@
         setText("i-r-college", fmt.format(college));
         setText("i-r-total", fmt.format(total));
         setText("i-r-have", "− " + fmt.format(have));
+        iLastSummary = "THE WEALTH SHIFT ACADEMY — LIFE INSURANCE NEEDS SUMMARY (Illustration only — not a guarantee)\n"
+          + "Name: " + (document.getElementById("i-fullName").value.trim() || "(not provided)") + "\n"
+          + "Phone: " + (document.getElementById("i-phone").value.trim() || "(not provided)") + "\n"
+          + "Email: " + (document.getElementById("i-email").value.trim() || "(not provided)") + "\n\n"
+          + "Yearly income: " + fmt.format(income) + "\n"
+          + "Years of income to replace: " + years + "\n"
+          + "Mortgage balance: " + fmt.format(mortgage) + "\n"
+          + "Other debts: " + fmt.format(debts) + "\n"
+          + "Final expenses: " + fmt.format(finalE) + "\n"
+          + "Children's future fund: " + fmt.format(college) + "\n"
+          + "Life insurance already in place: " + fmt.format(existing) + "\n"
+          + "Savings and assets: " + fmt.format(assets) + "\n\n"
+          + "Income to replace: " + fmt.format(incomeNeed) + "\n"
+          + "Total need before what you have: " + fmt.format(total) + "\n"
+          + "Coverage and assets you already have: " + fmt.format(have) + "\n"
+          + "Coverage your family would still need: " + fmt.format(need) + "\n\n"
+          + "Illustration only — not a guarantee. For recommendations based on your family's full picture, talk with The Wealth Shift Academy.";
       }
       pair("i-years", "i-years-range");
       document.getElementById("form-insure").addEventListener("input", calcInsure);
@@ -1018,10 +1178,74 @@
         setText("s-share", fv > 0 ? fmtPct.format(growth / fv * 100) + "%" : "0%");
         setText("s-axis-end", "Year " + years);
         drawChart("s-chart", yearlySeries(start, monthly, rate, years));
+        sLastSummary = "THE WEALTH SHIFT ACADEMY — SAVINGS GROWTH SUMMARY (Illustration only — not a guarantee)\n"
+          + "Name: " + (document.getElementById("s-fullName").value.trim() || "(not provided)") + "\n"
+          + "Phone: " + (document.getElementById("s-phone").value.trim() || "(not provided)") + "\n"
+          + "Email: " + (document.getElementById("s-email").value.trim() || "(not provided)") + "\n\n"
+          + "Starting amount: " + fmt.format(start) + "\n"
+          + "Added each month: " + fmt.format(monthly) + "\n"
+          + "Years of saving: " + years + "\n"
+          + "Yearly growth assumption: " + rate + "%\n\n"
+          + "Projected balance: " + fmt.format(fv) + "\n"
+          + "Total you put in: " + fmt.format(contrib) + "\n"
+          + "Growth on your money: " + fmt.format(growth) + "\n"
+          + "Growth share of the final balance: " + document.getElementById("s-share").textContent + "\n\n"
+          + "Illustration only — not a guarantee. For a plan based on your full picture, talk with The Wealth Shift Academy.";
       }
       pair("s-monthly", "s-monthly-range");
       pair("s-years", "s-years-range");
       document.getElementById("form-save").addEventListener("input", calcSave);
+
+      var rLastSummary = "", dLastSummary = "", iLastSummary = "", sLastSummary = "";
+      var LEAD_FORM = "https://link.msgsndr.com/widget/form/Ipa3XeafXjsEYIXzPI9m";
+      function leadFormHref(nameId, phoneId, emailId) {
+        var params = [];
+        var nm = document.getElementById(nameId).value.trim();
+        var ph = document.getElementById(phoneId).value.trim();
+        var em = document.getElementById(emailId).value.trim();
+        if (nm) params.push("name=" + encodeURIComponent(nm));
+        if (ph) params.push("phone=" + encodeURIComponent(ph));
+        if (em) params.push("email=" + encodeURIComponent(em));
+        return params.length ? LEAD_FORM + "?" + params.join("&") : LEAD_FORM;
+      }
+      function bindLeadSubmit(el) {
+        el.addEventListener("click", function () {
+          this.href = leadFormHref(this.getAttribute("data-name"), this.getAttribute("data-phone"), this.getAttribute("data-email"));
+        });
+      }
+      function showToast(id, text) {
+        var el = document.getElementById(id);
+        el.textContent = text;
+        setTimeout(function () { el.textContent = ""; }, 3500);
+      }
+      function copyText(text, toastId, okText) {
+        function done() { showToast(toastId, okText); }
+        function fallback() {
+          var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { showToast(toastId, "Copy not available — use Download instead."); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(fallback); } else { fallback(); }
+      }
+      function downloadText(text, filename, toastId) {
+        var blob = new Blob([text], { type: "text/plain" });
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        showToast(toastId, "Summary downloaded ✓");
+      }
+      document.querySelectorAll(".lead-submit").forEach(bindLeadSubmit);
+      ["r-fullName", "r-phone", "r-email"].forEach(function (id) { document.getElementById(id).addEventListener("input", calcRetire); });
+      ["d-fullName", "d-phone", "d-email"].forEach(function (id) { document.getElementById(id).addEventListener("input", calcSpend); });
+      ["i-fullName", "i-phone", "i-email"].forEach(function (id) { document.getElementById(id).addEventListener("input", calcInsure); });
+      ["s-fullName", "s-phone", "s-email"].forEach(function (id) { document.getElementById(id).addEventListener("input", calcSave); });
+      document.getElementById("r-copyBtn").addEventListener("click", function () { copyText(rLastSummary, "r-toast", "Copied ✓"); });
+      document.getElementById("d-copyBtn").addEventListener("click", function () { copyText(dLastSummary, "d-toast", "Copied ✓"); });
+      document.getElementById("i-copyBtn").addEventListener("click", function () { copyText(iLastSummary, "i-toast", "Copied ✓"); });
+      document.getElementById("s-copyBtn").addEventListener("click", function () { copyText(sLastSummary, "s-toast", "Copied ✓"); });
+      document.getElementById("r-downloadBtn").addEventListener("click", function () { downloadText(rLastSummary, "retirement-savings-summary.txt", "r-toast"); });
+      document.getElementById("d-downloadBtn").addEventListener("click", function () { downloadText(dLastSummary, "retirement-income-summary.txt", "d-toast"); });
+      document.getElementById("i-downloadBtn").addEventListener("click", function () { downloadText(iLastSummary, "life-insurance-summary.txt", "i-toast"); });
+      document.getElementById("s-downloadBtn").addEventListener("click", function () { downloadText(sLastSummary, "savings-growth-summary.txt", "s-toast"); });
 
       /* ---------- Child head start (Million Dollar Baby layout) ---------- */
       function cNum(id, fallback) {
